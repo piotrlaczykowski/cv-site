@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HorizontalCard from "../components/HorizontalCard.astro";
+import { getCollection } from "astro:content";
+import createSlug from "../lib/createSlug"
+
+const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const last_posts = posts.slice(0, 3);
+---
+
+<BaseLayout sideBarActiveItemID="home">
+  <div class="pb-12 mt-5">
+    <div class="text-xl py-1">Hey there 👋</div>
+    <div class="text-5xl font-bold">I'm Piotr Łączykowski</div>
+    <div class="text-3xl py-3 font-bold">DevOps Engineer</div>
+    <div class="py-2">
+      <text class="text-lg">
+        I specialize in <b>Kubernetes</b>, <b>OpenShift</b>, and <b>cloud-native infrastructure</b>.
+        Currently managing 12+ vanilla Kubernetes clusters and 13 OpenShift clusters at Polkomtel,
+        supporting critical platforms including ecommerce, VoLTE, and Vo5G.
+        Passionate about GitOps, automation, and building resilient infrastructure at scale.
+      </text>
+    </div>
+    <div class="mt-8">
+      <a class="btn" href="https://www.linkedin.com/in/piotrlaczykowski/" target="_blank">Connect on LinkedIn</a>
+      <a href="/cv" class="btn btn-outline ml-5">
+        View Resume
+      </a>
+    </div>
+  </div>
+
+  <div>
+    <div class="text-3xl w-full font-bold mb-5 mt-2">What I work with</div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
+    <div class="card bg-base-200 shadow-sm p-4">
+      <div class="font-bold text-lg mb-2">⎈ Orchestration</div>
+      <p class="text-sm">Kubernetes · OpenShift · Helm · ArgoCD · FluxCD</p>
+    </div>
+    <div class="card bg-base-200 shadow-sm p-4">
+      <div class="font-bold text-lg mb-2">⚡ CI/CD</div>
+      <p class="text-sm">Azure DevOps · GitHub Actions · GitLab CI</p>
+    </div>
+    <div class="card bg-base-200 shadow-sm p-4">
+      <div class="font-bold text-lg mb-2">📊 Monitoring</div>
+      <p class="text-sm">Prometheus · Grafana · Loki · ELK · OpenTelemetry</p>
+    </div>
+    <div class="card bg-base-200 shadow-sm p-4">
+      <div class="font-bold text-lg mb-2">☁️ Cloud & Infra</div>
+      <p class="text-sm">GCP · Proxmox · VMware · Ansible · Kubespray</p>
+    </div>
+    <div class="card bg-base-200 shadow-sm p-4">
+      <div class="font-bold text-lg mb-2">🗄️ Storage</div>
+      <p class="text-sm">Rook-Ceph · vSphere CSI · NAS (Synology)</p>
+    </div>
+    <div class="card bg-base-200 shadow-sm p-4">
+      <div class="font-bold text-lg mb-2">🔧 Tools</div>
+      <p class="text-sm">cert-manager · Traefik · nginx · RenovateBot</p>
+    </div>
+  </div>
+
+  {
+    last_posts.length > 0 && (
+      <>
+        <div>
+          <div class="text-3xl w-full font-bold mb-5 mt-10">Latest from blog</div>
+        </div>
+        {last_posts.map((post) => (
+          <>
+            <HorizontalCard
+              title={post.data.title}
+              img={post.data.heroImage}
+              desc={post.data.description}
+              url={"/blog/" + createSlug(post.data.title, post.slug)}
+              target="_self"
+              badge={post.data.badge}
+            />
+            <div class="divider my-0" />
+          </>
+        ))}
+      </>
+    )
+  }
+</BaseLayout>

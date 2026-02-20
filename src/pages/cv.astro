@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimeLineElement from "../components/cv/TimeLine.astro";
+---
+
+<BaseLayout title="Resume" sideBarActiveItemID="cv">
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Profile</div>
+  </div>
+
+  <div class="mb-10 text-justify">
+    DevOps Engineer with 3+ years of experience in cloud-native infrastructure, container orchestration, and CI/CD automation.
+    Currently managing a fleet of 12 vanilla Kubernetes and 13 OpenShift clusters at Polkomtel (Polsat Plus Group),
+    supporting critical telecom platforms. Experienced in GitOps-based delivery, monitoring stack design, and
+    large-scale microservices operations. Self-taught, driven by curiosity about infrastructure automation and platform engineering.
+  </div>
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Experience</div>
+  </div>
+
+  <div class="time-line-container mb-10">
+    <TimeLineElement
+      title="DevOps Engineer at Polkomtel (Plus / Polsat Plus Group)"
+      subtitle="May 2024 – Present · Warsaw, Poland"
+    >
+      Managing approximately 12 vanilla Kubernetes clusters and 13 OpenShift clusters for one of Poland's largest telecom groups.
+      Responsible for onboarding, troubleshooting, and maintaining Kubernetes and OpenShift resources to support the smooth
+      operation of critical platforms including ecommerce, digital telco, VoLTE, and Vo5G.
+    </TimeLineElement>
+    <TimeLineElement
+      title="DevOps Engineer at Iver Sp. z o.o."
+      subtitle="December 2022 – May 2024 · Warsaw, Poland"
+    >
+      Rewrote Grafana and Prometheus monitoring stack from PVC-based to fully config-as-code.
+      Migrated Elasticsearch 7.17 to 9.x using the ELK operator.
+      Upgraded Kubernetes clusters from 1.19 to 1.32 using Kubespray.
+      Administered 3 Kubernetes clusters and 30+ .NET microservices.
+      Built a self-made Helm chart library standardizing deployments across the organization.
+      Improved CI/CD pipelines in Azure DevOps and led migration to restricted OpenShift environment.
+    </TimeLineElement>
+    <TimeLineElement
+      title="DevOps Engineer Intern at Acaisoft"
+      subtitle="September 2022 – December 2022 · Warsaw, Poland"
+    >
+      Learned DevOps fundamentals: Docker, Helm Charts, ArgoCD, FluxCD.
+      Contributed to CI/CD pipeline migration from Jenkins to GitHub Actions.
+    </TimeLineElement>
+    <TimeLineElement
+      title="Technical Coordinator & IT Solutions Specialist at MAE"
+      subtitle="March 2021 – August 2022"
+    >
+      Mobile Learning Center project: system performance analyses, equipment selection and logistics, IT solutions implementation.
+      Technical coordination: AV equipment procurement, NAS management, license administration (MS Office, Adobe CC),
+      company equipment configuration, fleet management.
+    </TimeLineElement>
+    <TimeLineElement
+      title="Technician at VES Ltd."
+      subtitle="December 2017 – March 2021"
+    >
+      Handling mass events from the technical side — light and multimedia systems.
+    </TimeLineElement>
+  </div>
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Education</div>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="Master of Science in Logistics Engineering"
+      subtitle="2021 – 2022 at Military University of Technology, Warsaw, Poland"
+    />
+    <TimeLineElement
+      title="Engineer of Logistics and Economy of Operating Fluids"
+      subtitle="2018 – 2021 at Military University of Technology, Warsaw, Poland"
+    />
+  </div>
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Certifications & Courses</div>
+  </div>
+
+  <ul class="list-disc mx-6 mb-10 grid gap-2">
+    <li>CKA — Certified Kubernetes Administrator <em>(in progress)</em></li>
+    <li>
+      <a href="https://platforma.strefakursow.pl/p/certificate/hash/4f1zfnu8ua68g84sw4gk844gswc84kc" target="_blank">
+        Basics of Networking and Configuration in Linux
+      </a>
+    </li>
+    <li>
+      <a href="http://platforma.strefakursow.pl/p/certificate/hash/q7drdzhysgg8ksw8wkcsgwk4o0sk884" target="_blank">
+        Linux for Programmers
+      </a>
+    </li>
+  </ul>
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Skills</div>
+  </div>
+
+  <ul class="list-disc md:columns-3 columns-2 mx-6 mb-10">
+    <li>Kubernetes</li>
+    <li>OpenShift</li>
+    <li>Helm</li>
+    <li>ArgoCD</li>
+    <li>FluxCD</li>
+    <li>Docker</li>
+    <li>Azure DevOps</li>
+    <li>GitHub Actions</li>
+    <li>GitLab CI</li>
+    <li>Prometheus</li>
+    <li>Grafana</li>
+    <li>Loki / Promtail</li>
+    <li>ELK Stack</li>
+    <li>OpenTelemetry</li>
+    <li>GCP</li>
+    <li>Ansible</li>
+    <li>Kubespray</li>
+    <li>Proxmox</li>
+    <li>VMware</li>
+    <li>Rook-Ceph</li>
+    <li>vSphere CSI</li>
+    <li>Traefik</li>
+    <li>nginx-ingress</li>
+    <li>cert-manager</li>
+    <li>RenovateBot</li>
+    <li>Linux</li>
+    <li>Networking (VPN, DNS, DHCP)</li>
+    <li>Python / Bash</li>
+    <li>Git</li>
+  </ul>
+
+  <div class="mb-5">
+    <div class="text-3xl w-full font-bold">Languages</div>
+  </div>
+
+  <ul class="list-disc mx-6 mb-10">
+    <li>Polish — Native</li>
+    <li>English — B2</li>
+  </ul>
+</BaseLayout>
