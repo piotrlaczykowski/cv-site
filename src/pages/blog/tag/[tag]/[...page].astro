@@ -6,6 +6,8 @@ import createSlug from "../../../../lib/createSlug";
 
 export async function getStaticPaths({ paginate }) {
   const all_posts = await getCollection("blog");
+  // Loader collections have no guaranteed order; show newest first, like /blog.
+  all_posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
   const all_tags = all_posts.flatMap((post) => {
     return post.data.tags || [];
   });
